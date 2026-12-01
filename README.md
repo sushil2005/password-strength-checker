@@ -1,29 +1,66 @@
-# Password Strength Checker
+# 🔐 Password Strength Checker
 
-A clean, privacy-focused **Password Strength Checker** built with HTML5, CSS3, and Vanilla JavaScript. All password analysis runs locally in your browser—passwords are never stored, logged, or sent over the network.
+A simple and responsive web application that checks password strength and provides suggestions to improve password security.
 
-## Features
+## ✨ Features
 
-- **Instant Password Analysis**: Evaluates password strength in real time as you type across five levels (*Very Weak*, *Weak*, *Medium*, *Strong*, and *Very Strong*).
-- **Colored Strength Progress Bar**: Visualizes strength levels clearly alongside a descriptive status label.
-- **Requirements Checklist**: Tracks five core password criteria with visual checkmarks:
-  - Minimum 8 characters
-  - Uppercase letters (`A-Z`)
-  - Lowercase letters (`a-z`)
-  - Numbers (`0-9`)
-  - Special characters (`!@#$%^&*`, etc.)
-- **Dynamic Suggestions**: Provides specific, actionable tips to address missing criteria or common/predictable patterns, and displays a confirmation message once all requirements are met.
-- **Show/Hide & Clear Controls**: Toggle password visibility or reset the input quickly.
-- **Light & Dark Mode**: Instant theme switching with `localStorage` persistence for the selected theme only.
+- Real-time password strength checking
+- Five strength levels: Very Weak, Weak, Medium, Strong, and Very Strong
+- Show and hide password option
+- Clear password input
+- Password requirements checklist
+- Dynamic security improvement suggestions
+- Light and Dark theme toggle
+- Responsive design for desktop and mobile
+- Client-side password analysis
 
-## Project Structure
+## 🛠️ Technologies Used
 
-- `index.html` — Semantic HTML5 layout and accessible controls
-- `style.css` — Clean CSS3 styling with light/dark theme variables and responsive design
-- `script.js` — Vanilla JavaScript password evaluation logic, DOM updates, and theme toggle
-- `README.md` — Project documentation
+- HTML5
+- CSS3
+- JavaScript
 
-## Privacy
+## 🚀 Getting Started
 
-- All checks are performed locally in memory within your browser.
-- Passwords are never saved to `localStorage`, `sessionStorage`, or cookies, and are never printed to the console or transmitted to any server.
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/password-strength-checker.git
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd password-strength-checker
+   ```
+
+3. Open `index.html` using VS Code Live Server.
+
+## 📁 Project Structure
+
+```text
+password-strength-checker/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
+
+## 🔒 Privacy
+
+- Password analysis happens locally in the browser.
+- Passwords are not sent to external servers.
+- Passwords are never stored.
+
+## 🎯 Project Objective
+
+The main objective of this project is to evaluate password strength, identify security weaknesses, and guide users toward creating stronger passwords.
+
+## 👨‍💻 Author
+
+**Sushil Gaire**
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
