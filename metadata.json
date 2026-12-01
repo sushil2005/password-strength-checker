@@ -1,0 +1,6 @@
+{
+  "name": "Password Strength Checker",
+  "description": "A clean, privacy-focused client-side password strength checker with real-time criteria evaluation, actionable suggestions, and light/dark theme support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

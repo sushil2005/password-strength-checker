@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Strength Checker</title>
+    <meta
+      name="description"
+      content="A clean, privacy-focused client-side password strength checker with real-time criteria evaluation, actionable suggestions, and light/dark theme support."
+    />
+    <meta property="og:title" content="Password Strength Checker" />
+    <meta
+      property="og:description"
+      content="Check your password security instantly. All checks run locally in your browser."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem("theme");
+          if (savedTheme === "dark" || savedTheme === "light") {
+            document.documentElement.setAttribute("data-theme", savedTheme);
+          }
+        } catch (e) {
+          // Ignore storage access errors in restricted environments
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <header class="site-header">
+        <div class="header-text">
+          <h1 class="site-title">Password Strength Checker</h1>
+          <p class="site-subtitle">Check your password security instantly.</p>
+        </div>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">
+            <svg
+              class="icon-moon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg
+              class="icon-sun"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span id="theme-label">Dark Mode</span>
+        </button>
+      </header>
+
+      <main class="main-content">
+        <section class="checker-card" aria-labelledby="checker-heading">
+          <h2 id="checker-heading" class="card-heading">Test Your Password</h2>
+
+          <div class="input-group">
+            <label for="password-input" class="input-label">Password</label>
+            <div class="input-row">
+              <input
+                type="password"
+                id="password-input"
+                class="password-input"
+                placeholder="Enter a password to evaluate"
+                autocomplete="off"
+                spellcheck="false"
+                autocapitalize="off"
+                aria-describedby="strength-status privacy-note"
+              />
+              <div class="input-actions">
+                <button
+                  type="button"
+                  id="toggle-visibility"
+                  class="action-btn"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  Show
+                </button>
+                <button
+                  type="button"
+                  id="clear-password"
+                  class="action-btn action-btn-secondary"
+                  aria-label="Clear password"
+                  disabled
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="strength-section" id="strength-status" aria-live="polite">
+            <div class="strength-header">
+              <span class="strength-caption">Strength</span>
+              <span id="strength-label" class="strength-label" data-level="empty">
+                Not entered
+              </span>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-label="Password strength"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="strength-progressbar"
+            >
+              <div id="strength-bar" class="progress-fill" data-level="empty"></div>
+            </div>
+          </div>
+
+          <div class="criteria-section">
+            <h3 class="section-subheading">Password Requirements</h3>
+            <ul class="criteria-list" id="criteria-list">
+              <li class="criteria-item" data-criterion="length" data-met="false">
+                <span class="check-indicator" aria-hidden="true"></span>
+                <span class="criteria-text">At least 8 characters</span>
+              </li>
+              <li class="criteria-item" data-criterion="uppercase" data-met="false">
+                <span class="check-indicator" aria-hidden="true"></span>
+                <span class="criteria-text">Uppercase letters (A-Z)</span>
+              </li>
+              <li class="criteria-item" data-criterion="lowercase" data-met="false">
+                <span class="check-indicator" aria-hidden="true"></span>
+                <span class="criteria-text">Lowercase letters (a-z)</span>
+              </li>
+              <li class="criteria-item" data-criterion="number" data-met="false">
+                <span class="check-indicator" aria-hidden="true"></span>
+                <span class="criteria-text">Numbers (0-9)</span>
+              </li>
+              <li class="criteria-item" data-criterion="special" data-met="false">
+                <span class="check-indicator" aria-hidden="true"></span>
+                <span class="criteria-text">Special characters (!@#$%^&amp;*)</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="suggestions-section" aria-live="polite">
+            <h3 class="section-subheading">Suggestions</h3>
+            <div id="suggestions-container" class="suggestions-box" data-state="empty">
+              <p class="suggestions-placeholder">
+                Start typing a password above to see personalized suggestions.
+              </p>
+            </div>
+          </div>
+
+          <p id="privacy-note" class="privacy-note">
+            Your password is checked locally and is never stored or shared.
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Built with HTML, CSS &amp; JavaScript.</p>
+      </footer>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
